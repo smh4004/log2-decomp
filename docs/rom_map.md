@@ -27,7 +27,7 @@ Layout constants used by every tool are in `config/game.json` (read by `tools/bf
 | 0x08028724, 0x0802CC64 | fonts (u16 glyph rows; never contain pointers: `config/game.json` `noptr`) | |
 | 0x080E2840 | UI strings: 260 pointers to ASCII strings (menus, item and area names) | `assets/text/ui_strings.txt` |
 | 0x080E4090-0x0814A89F | music PCM samples (8-bit signed; `noptr`) | |
-| 0x0814A8A0 | sample headers: 101 x 12 bytes {u32 rate/size, ptr, u16, u16} | |
+| 0x0814A8A0 | sample headers: 101 x 12 bytes {u32 rate/size, ptr, u16, u16} (the making-of video: about 100 home-made samples, songs written in Impulse Tracker) | |
 | 0x081D967C | 22 character records x 20 bytes (party members, `sub_080042BC`) | |
 | 0x081D9834 | EXP table: 50 x u32 | `assets/tables/exp.csv` |
 | 0x083B5C00 | script VM opcode handlers (30) | `tools/scripts/l2script.py` |
@@ -53,3 +53,8 @@ Source file names left in assert messages: `K:\Source\CharacterData.cpp`, `K:\So
 `K:\Source\ByteCodeInterpreter\ByteCodeFunctionList.cpp`, `K:\Source\ByteCodeInterpreter\ByteCodeVariableList.cpp`.
 A developer menu ("Music Test", "Sample Test", "Map Test", "Zone: %d", "Area: %d", "Variation: %d / %d") is in the code
 at 0x08005ABC.
+Webfoot's 2003 making-of video shows it in use on a developer's PC (07:21; `docs/webfoot_making_of_log2.md`): DEBUG, MUSIC TEST,
+SAMPLE TEST, MAP TEST, ZONE 1, AREA 1, VARIATION 0 / 1. So a map is addressed by zone, area and variation (a variation is likely
+the same area in another story state). TCRF (source: Mezmorize) reaches it in the retail game with the Codebreaker code
+`0202B32D:02` (US; JP `0202B371:02`) entered at startup, then Start held on the title screen: sound test and a teleport to any
+level with all six characters available and upgraded.

@@ -81,7 +81,7 @@ Ghidra (11.x, Java 21) is only needed to **regenerate** the C (section 4.6).
 | `tools/assets/`, `tools/scripts/` | modding toolkit |
 | `tools/decomp/`, `tools/ghidra/` | decompilation pipeline |
 | `tools/harness/` | headless emulator harness and routes |
-| `docs/` | `rom_map.md`, `shifting.md`, `decomp.md`, `modding.md`, `script_natives.md`, `progress.md` |
+| `docs/` | `rom_map.md`, `shifting.md`, `decomp.md`, `modding.md`, `script_natives.md`, `progress.md`, `webfoot_making_of_log2.md` (notes on Webfoot's 2003 LoG2 making-of video) |
 
 <a name="process"></a>
 ## 4. How it was made
